@@ -1,71 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Formulário do Trilhas</title>
 </head>
 <body>
-    <header> 
-    <h1> Formulário de Inscrição </h1>
-    <p> Preencha as informações para fazer sua inscrição no Programa Trilhas. </p>
-    </header>
+    <main class="container-principal">
 
-    
-    <form action="" method="get">
+        <div class="formarea">
 
-        <h3> Informações do participante </h3>
-        
-        <label for="nome">Nome Completo</label>
-        <br>
-        <input type="text" id="nome" name="nomepessoa" placeholder="Digite seu nome" required>
-        
-        <br> 
+            <header>
+                <h1>Formulário de Inscrição</h1>
+                <p>Preencha os dados abaixo para fazer sua inscrição no Programa <br> Trilhas.</p>
+            </header>
 
-        <label for="datanasc">Data de Nascimento</label>
-        <br>
-        <input type="date" id="datanasc" name="datanascpessoa" placeholder="Ex: 30/01/2006" required>
+            <form action="" method="get">
+                <h3>Informações do participante</h3>
 
-        <br>
+                <div class="boxsize2">
+                    <label for="nome">Nome Completo</label>
+                    <input class="inptxt" type="text" id="nome" name="nomepessoa"
+                        placeholder="Digite seu nome" autocomplete="name" required>
+                </div>
 
-        <label for="cpf">CPF</label>
-        <br>
-        <input type="number" id="cpf" name="cpfpessoa" placeholder="123.456.789-00" required>
+                <div class="boxsize2">
+                    <label for="datanasc">Data de Nascimento</label>
+                    <input c class="inptxt" 
+                            type="text" 
+                            onfocus="(this.type='date')" 
+                            onblur="if(!this.value) this.type='text'" 
+                            id="datanasc" 
+                            name="datanascpessoa" 
+                            placeholder="Ex: 01/30/2006(Primeiro o mês, depois o dia)" 
+                            required>
+                    <span id="erroData" class="erro" aria-live="polite"></span>
+                </div>
 
-        <br>
+                <div class="boxsize2">
+                    <label for="cpf">CPF</label>
+                    <input class="inptxt" type="text" id="cpf" name="cpfpessoa"
+                        placeholder="123.456.789-00" maxlength="14"
+                        inputmode="numeric" autocomplete="off" required>
+                    <span id="erroCpf" class="erro" aria-live="polite"></span>
+                </div>
 
-        <label for="sexo">Sexo</label>
-        <br>
-        <select id="sexo" name="sexopessoa" required>
-            <option value="" disabled selected>Escolha uma opção</option>
-            <option value="M">Masculino</option>
-            <option value="F">Feminino</option>
-            <option value="I">Intersexo</option>
-        </select>
+                <div class="boxsize2">
+                    <label for="sexo">Sexo</label>
+                    <select class="inptxt" id="sexo" name="sexopessoa" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="feminino">Feminino</option>
+                        <option value="intersex">Intersexo</option>
+                    </select>
+                </div>
 
-        <br>
+                <div class="boxsize2">
+                    <label for="email">E-mail</label>
+                    <input class="inptxt" type="email" id="email" name="emailpessoa"
+                        placeholder="Ex: joazinho123@gmail.com" autocomplete="email" required>
+                    <span id="erroEmail" class="erro" aria-live="polite"></span>
+                </div>
 
-        <label for="email">E-mail</label>
-        <br>
-        <input type="email" id="email" name="emailpessoa" placeholder="Ex: joazinho123@gmail.com" required>
+                <div class="boxsize2">
+                    <label for="telefone">Telefone</label>
+                    <input class="inptxt" type="tel" id="telefone" name="telefone"
+                        placeholder="Ex: (98) 99999-9999" maxlength="15"
+                        autocomplete="tel" required>
+                    <span id="erroTel" class="erro" aria-live="polite"></span>
+                </div>
 
-        <br>
+                <div class="boxc">
+                    <input class="inpbox" type="checkbox" id="declaro" name="declaro"
+                        value="aceito" required>
+                    <label for="declaro" class="checklabel">
+                        Declaro que li e concordo com os
+                        <span class="destaque">Termos e Condições</span> e com a
+                        <span class="destaque">Política de Privacidade.</span>
+                    </label>
+                </div>
 
-        <label for="telefone">Telefone</label>
-        <br>
-        <input type="tel" id="telefone" name="telefone" placeholder="Ex: (98) 99999-9999" required>
-        
-        <br>
-
-        <input type="checkbox" name="declaro" value="aceito" required>
-        <label for="declaro"> Declaro que li e concordo com os Termos e Condições e com a Política de Privacidade. </label>
-
-        <br>
-        
-        <button type="reset"> Cancelar </button>
-        <button type="submit"> Fazer Inscrição </button>
-
-    </form>
-
+                <div class="boxd">
+                    <button class="b1" type="reset">Cancelar</button>
+                    <button class="b2" type="submit">Fazer Inscrição</button>
+                </div>
+            </form>
+        </div>
+        <aside class="coluna-imagens">
+            <img 
+                src="ilustration.png" 
+                alt="Ilustração de um estudante sentado sobre livros usando um notebook" 
+                class="img-ilustracao"
+            >
+            <img 
+                src="logo-trilhas-inova.png" 
+                alt="Logo Trilhas Inova Maranhão" 
+                class="img-logo"
+            >
+        </aside>
+    </main>
+<script src="document.js"></script>
 </body>
 </html>
